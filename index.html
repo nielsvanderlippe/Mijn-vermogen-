@@ -40,7 +40,7 @@ footer{position:fixed;bottom:0;background:#ffffffed;border-top:1px solid #e5e9ef
 <div class="modal" id="modal"><div class="sheet"><h2 id="formTitle">Bezitting toevoegen</h2><form id="form">
 <input id="id" type="hidden"><label>Naam</label><input id="name" required placeholder="Bijv. ING spaarrekening">
 <label>Bank / instelling</label><input id="provider" placeholder="Bijv. ING, Bitvavo">
-<label>Categorie</label><select id="category"><option>Bank en spaargeld</option><option>Crypto</option><option>Aandelen en ETF's</option><option>Pensioen</option><option>Overig</option></select>
+<label>Categorie</label><select id="category"><option>Bank en spaargeld</option><option>Crypto</option><option>Aandelen en ETF's</option><option>Pensioen</option><option>Goud</option><option>Zilver</option><option>Overig edelmetaal</option><option>Overig</option></select>
 <label>Waarde in euro</label><input id="value" type="number" step=".01" min="0" required placeholder="0,00">
 <div class="actions"><button class="btn">Opslaan</button><button type="button" class="btn light" onclick="closeForm()">Annuleren</button></div>
 </form></div></div>
@@ -50,7 +50,7 @@ const $=x=>document.getElementById(x),money=n=>new Intl.NumberFormat('nl-NL',{st
 function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function save(){localStorage.setItem(K,JSON.stringify(d));render()}
 function render(){$('total').textContent=money(sum());$('count').textContent=d.a.length+' onderdelen';
-let cats=['Bank en spaargeld','Crypto',"Aandelen en ETF's",'Pensioen','Overig'];
+let cats=['Bank en spaargeld','Crypto',"Aandelen en ETF's",'Pensioen','Goud','Zilver','Overig edelmetaal','Overig'];
 $('metrics').innerHTML=cats.map(c=>'<div class="card"><div class="muted">'+c+'</div><div class="metric">'+money(d.a.filter(x=>x.category===c).reduce((s,x)=>s+ +x.value,0))+'</div></div>').join('');
 $('items').innerHTML=d.a.length?d.a.map(x=>'<div class="asset"><div><b>'+safe(x.name)+'</b><div class="muted">'+safe(x.provider)+' · '+safe(x.category)+'</div><button class="btn light" style="padding:6px 9px;margin-top:7px" onclick="edit(\\''+x.id+'\\')">Bewerken</button><button class="btn light" style="padding:6px 9px;margin:7px 0 0 5px" onclick="del(\\''+x.id+'\\')">Verwijderen</button></div><div class="amount">'+money(+x.value)+'</div></div>').join(''):'<div class="muted">Voeg je eerste rekening of belegging toe.</div>';chart()}
 function openForm(){$('form').reset();$('id').value='';$('formTitle').textContent='Bezitting toevoegen';$('modal').classList.add('show')}
